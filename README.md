@@ -95,4 +95,4 @@ The project also includes the following DevOps implementation components:
 
 **Project Domain:** Cloud Computing and DevOps
 
-**Cloud Platform:** Amazon Web Services (AWS)
+**Cloud Platform:** Amazon Web Services (AWS) 
