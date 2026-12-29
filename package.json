@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "description": "This project focuses on designing, deploying, and automating a highly available, scalable, and secure web application using Amazon Web Services (AWS) and DevOps practices.",
   "main": "index.js",
+
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "eslint ."
   },
+
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ayanbembrekar29/aws-devops-scalable-web-application.git"
@@ -22,6 +25,9 @@
     "express": "^5.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "supertest": "^7.3.2"
   }
 }

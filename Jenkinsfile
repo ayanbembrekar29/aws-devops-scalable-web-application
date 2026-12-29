@@ -1,4 +1,5 @@
-pipeline {
+pipeline 
+{
     agent any
 
     stages {
@@ -14,6 +15,13 @@ pipeline {
         {
             steps {
                 sh 'npm ci'
+            }
+        }
+
+        stage('Code Quality')  //code ko scan krega errors find krne without execution 
+        {
+            steps {
+                sh 'npm run lint'
             }
         }
 

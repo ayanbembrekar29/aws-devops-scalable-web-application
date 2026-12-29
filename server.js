@@ -5,6 +5,7 @@ const path = require("path");
 const app = express();
 const PORT = 4000;
 
+
 // Serve LearnHub frontend
 app.use(express.static(path.join(__dirname, "app")));
 
@@ -42,19 +43,16 @@ app.get("/api/server-info", async (req, res) => {
             "X-aws-ec2-metadata-token": token
         };
 
-        const [instanceId, publicIp, availabilityZone] =
-            await Promise.all([
-                fetch("http://169.254.169.254/latest/meta-data/instance-id", { headers }),
-                fetch("http://169.254.169.254/latest/meta-data/public-ipv4", { headers }),
-                fetch("http://169.254.169.254/latest/meta-data/placement/availability-zone", { headers })
-            ]);
+        const [publicIp, availabilityZone] = await Promise.all([
+            fetch("http://169.254.169.254/latest/meta-data/public-ipv4", { headers }),
+            fetch("http://169.254.169.254/latest/meta-data/placement/availability-zone", { headers })
+        ]);
 
-        if (!instanceId.ok || !publicIp.ok || !availabilityZone.ok) {
+        if (!publicIp.ok || !availabilityZone.ok) {
             throw new Error("Unable to fetch EC2 metadata");
         }
 
-        const [id, ip, az] = await Promise.all([
-            instanceId.text(),
+        const [ip, az] = await Promise.all([
             publicIp.text(),
             availabilityZone.text()
         ]);
