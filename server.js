@@ -55,6 +55,7 @@ app.get("/api/server-info", async (req, res) => {
         const [ip, az] = await Promise.all([
             publicIp.text(),
             availabilityZone.text()
+            
         ]);
 
         res.json({
